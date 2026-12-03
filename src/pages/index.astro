@@ -1,16 +1,206 @@
+
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Andrew"
+  description="The personal website of Andrew Tiller: technology, projects, automotive adventures, and photography."
+>
+  <section class="hero" id="about">
+    <img
+      class="ghost"
+      src="/images/ghost.svg"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <p class="eyebrow">The personal corner of</p>
+
+    <h1>Andrew <span>Tiller</span></h1>
+
+    <p class="intro">
+      Curious by nature. A builder by habit. Usually working on something.
+    </p>
+
+    <p class="supporting">
+      A place for the projects, interests, ideas, and occasional rabbit
+      holes that keep me busy.
+    </p>
+
+    <a class="family" href="https://tiller.boo/">
+      ← Back to the Tiller family
+    </a>
+  </section>
+
+  <section class="content" id="projects">
+    <div class="section-heading">
+      <p class="eyebrow">A few things I'm into</p>
+      <h2>Projects & interests</h2>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <span class="symbol">⌘</span>
+        <h3>Technology</h3>
+        <p>
+          Software, data, automation, and the tools that make complicated
+          things work a little better.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">⚙</span>
+        <h3>Automotive</h3>
+        <p>
+          Hands-on projects, mechanical problem-solving, and the ongoing
+          evolution of an E36 M3.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">◈</span>
+        <h3>Photography</h3>
+        <p>
+          A hobby behind the camera, collecting moments, details, and
+          interesting places.
+        </p>
+      </article>
+    </div>
+
+    <p class="coming">
+      More to come as this corner of the internet takes shape.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(:root) {
+    --color-accent: #183b35;
+  }
+
+  .hero {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 66px var(--page-gutter) 48px;
+    text-align: center;
+  }
+
+  .ghost {
+    display: block;
+    width: 112px;
+    margin: 0 auto 22px;
+    filter: drop-shadow(0 8px 18px rgba(178, 138, 69, 0.13));
+  }
+
+  .eyebrow {
+    color: var(--color-gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 12px 0 18px;
+    font-size: clamp(2.8rem, 8vw, 5.4rem);
+    letter-spacing: 0.035em;
+  }
+
+  h1 span {
+    color: var(--color-gold);
+  }
+
+  .intro {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--color-ivory);
+    font-family: var(--font-accent);
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-style: italic;
+  }
+
+  .supporting {
+    max-width: 570px;
+    margin: 16px auto 25px;
+    color: var(--color-muted);
+  }
+
+  .family {
+    font-size: 0.85rem;
+  }
+
+  .content {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 28px var(--page-gutter) 85px;
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    margin: 10px 0;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    min-height: 220px;
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background:
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(178, 138, 69, 0.1),
+        transparent 55%
+      ),
+      rgba(24, 59, 53, 0.55);
+  }
+
+  .symbol {
+    color: var(--color-gold);
+    font-size: 1.7rem;
+  }
+
+  .card h3 {
+    margin: 15px 0 8px;
+    font-size: 1.25rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  .coming {
+    margin: 28px 0 0;
+    text-align: center;
+    color: var(--color-muted);
+    font-family: var(--font-accent);
+    font-style: italic;
+  }
+
+  @media (max-width: 700px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      min-height: 0;
+    }
+
+    .hero {
+      padding-top: 52px;
+    }
+  }
+</style>
