@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Writing, projects, ideas, and occasional arguments about technology."
+>
+  <section class="blog-page">
+    <a class="back-link" href="/">← Andrew's home</a>
+
+    <header class="page-heading">
+      <p class="eyebrow">Notes &amp; thoughts</p>
+      <h1>The Blog</h1>
+      <p class="intro">
+        Writing about technology, projects, and whatever else seems worth
+        thinking through.
+      </p>
+    </header>
+
+    <div class="post-list">
+      <article class="post-card">
+        <p class="post-date">December 9, 2020</p>
+        <h2>
+          <a href="/blog/why-27-inch-1440p/">
+            Why a 27" 1440p Monitor is the Best Choice for YOU
+          </a>
+        </h2>
+        <p class="post-excerpt">
+          A somewhat over-engineered argument for why a 27-inch, 2560×1440
+          monitor is the right choice for most people. Featuring pixel density,
+          viewing distances, display scaling, and a little bit of internet
+          arguing.
+        </p>
+        <a class="read-more" href="/blog/why-27-inch-1440p/">
+          Read article →
+        </a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-page {
+    width: min(100% - 2 * var(--page-gutter), var(--content-width));
+    margin: 0 auto;
+    padding: 48px 0 88px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 44px;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--color-gold);
+  }
+
+  .page-heading {
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .page-heading h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+  }
+
+  .post-list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post-card {
+    max-width: 820px;
+    padding: 30px 0 34px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-date {
+    margin: 0 0 10px;
+    color: var(--color-gold);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .post-card h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.3;
+  }
+
+  .post-card h2 a {
+    color: var(--color-ivory);
+  }
+
+  .post-card h2 a:hover {
+    color: var(--color-gold);
+  }
+
+  .post-excerpt {
+    max-width: 720px;
+    margin: 0 0 18px;
+    color: var(--color-muted);
+  }
+
+  .read-more {
+    font-size: 0.9rem;
+  }
+</style>
