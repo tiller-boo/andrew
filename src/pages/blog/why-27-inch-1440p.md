@@ -29,9 +29,9 @@ I ripped this from [Wikipedia](https://en.wikipedia.org/wiki/Retina_display#Rati
 
 $$
 \begin{aligned}
-  2dr\tan(5°) = PPD
+  2dr\tan(0.5°) = PPD
   \\
-  2 \cdot 10\scriptsize in \normalsize \cdot 300\scriptsize px/in \normalsize \cdot\ tan(5°) = 52.4 \scriptsize px/°
+  2 \cdot 10\scriptsize in \normalsize \cdot 300\scriptsize px/in \normalsize \cdot\ tan(0.5°) = 52.4 \scriptsize px/°
 \end{aligned}
 $$
 
@@ -39,7 +39,7 @@ So if we take that formula and solve for PPI instead, using our 30" from earlier
 
 $$
 \begin{aligned}
-  \frac{52.4 \scriptsize px/°}{2\cdot 30\scriptsize in \normalsize \tan(5°)} = 100\scriptsize px/in
+  \frac{52.4 \scriptsize px/°}{2\cdot 30\scriptsize in \normalsize \tan(0.5°)} = 100\scriptsize px/in
 \end{aligned}
 $$
 
