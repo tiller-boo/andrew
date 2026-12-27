@@ -1,5 +1,28 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = import.meta.glob('./*.md', { eager: true });
+
+const sortedPosts = Object.entries(posts)
+  .map(([path, mod]) => {
+    const fm = mod.frontmatter;
+    const slug = path.replace(/^\.\//, '').replace(/\.md$/, '');
+    return {
+      title: fm.title,
+      description: fm.description,
+      date: fm.date,
+      url: `/blog/${slug}/`,
+    };
+  })
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+const formatDate = (date) =>
+  new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
 <BaseLayout
@@ -19,23 +42,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </header>
 
     <div class="post-list">
-      <article class="post-card">
-        <p class="post-date">December 9, 2020</p>
-        <h2>
-          <a href="/blog/why-27-inch-1440p/">
-            Why a 27" 1440p Monitor is the Best Choice for YOU
+      {sortedPosts.map((post) => (
+        <article class="post-card">
+          <p class="post-date">{formatDate(post.date)}</p>
+          <h2>
+            <a href={post.url}>{post.title}</a>
+          </h2>
+          <p class="post-excerpt">
+            {post.description}
+          </p>
+          <a class="read-more" href={post.url}>
+            Read article →
           </a>
-        </h2>
-        <p class="post-excerpt">
-          A somewhat over-engineered argument for why a 27-inch, 2560×1440
-          monitor is the right choice for most people. Featuring pixel density,
-          viewing distances, display scaling, and a little bit of internet
-          arguing.
-        </p>
-        <a class="read-more" href="/blog/why-27-inch-1440p/">
-          Read article →
-        </a>
-      </article>
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>
